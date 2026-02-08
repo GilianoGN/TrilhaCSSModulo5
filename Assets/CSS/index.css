@@ -1,0 +1,288 @@
+@import url('./global.css');
+
+header {
+    background: linear-gradient(-45deg, rgb(86, 18, 91), rgb(15, 15, 16), rgb(39, 30, 110)) 0% 0% / 200% 200%;
+    animation: 10s ease 0s infinite alternate none running gradiente;
+    display: flex;
+    position: relative;
+    flex-direction: column;
+    align-items: center;
+    margin:50px auto 0;
+    gap: 40px;
+    padding: 100px 0px 250px;
+}
+
+.header_channel {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 24px;
+    align-items: center;
+}
+
+.img_channel {
+    height: 58px;
+    object-fit: contain;
+    max-width: 100px;
+}
+
+.header_title {
+    box-sizing: border-box;
+    text-align: center;
+}
+
+.header_title h2 {
+    display: block;
+    font-weight: lighter;
+    font-size: 2rem;
+}
+
+.header_title h1 {
+    font-size: 3rem;
+}
+
+.divider {
+    width: 70vw;
+    max-width: 700px;
+    height: 5px;
+    margin: 40px auto;
+    background: var(--divider-bg-color);
+}
+
+.header_title h4 {
+    font-family: 'Quicksand', sans-serif;
+    font-size: 1.25rem;
+    font-weight: lighter;
+}
+
+.offer_price {
+    display: flex;
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: center;
+    margin: 5px auto 40px;
+}
+
+.offer_price h3 {
+    font-size: 2.5rem;
+    font-weight: bolder;
+    margin-right: 10px;
+}
+
+.btn_assine {
+    animation: 2.2s linear 0s infinite normal none running wiggle;
+    letter-spacing: 4px;
+}
+
+.header_title h5 {
+    font-family: 'Quicksand', sans-serif;
+    font-size: 1rem;
+    font-weight: 300;
+    max-width: 300px;
+    text-align: center;
+    margin: 50px auto
+}
+
+@keyframes wiggle {
+    0%, 10% {transform: rotate(0deg);}
+    15% {transform: rotate(-15deg);}
+    20% {transform: rotate(10deg);}
+    25% {transform: rotate(-10deg);}
+    30% {transform: rotate(10deg);}
+    35% {transform: rotate(-10deg);}
+    40%, 100% {transform: rotate(0deg);}
+}
+
+@keyframes gradiente {
+    0% {background-position: 0% 50%}
+    50% {background-position: 100% 50%}
+    100% {background-position: 0% 50%}
+}
+
+.subscription {
+    position: relative;
+    background: url(/Assets/Images/background-movies-series.png) no-repeat;
+    background-size: cover;
+}
+
+.plans {
+    text-align: center;
+    margin: auto;
+    padding: 40px;
+    max-width: 1200px;
+}
+
+.title {
+    font-size: 2rem;
+    font-weight: 500;
+}
+
+.subscription_cards {
+    display: flex;
+    justify-content: space-around;
+    gap: 80px;
+    margin: 40px 0px;
+    perspective: 2000px;
+    perspective-origin: top;
+}
+
+.card_plan {
+    background: var(--card-bg-color);
+    padding: 40px 60px;
+    border-radius: 8px;
+    display: flex;
+    min-height: 600px;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 1s ease-in-out;
+}
+
+.subscription_cards:has(.card_plan:nth-child(1):hover) .card_plan:nth-child(2) {
+    transform: rotateY(-45deg);
+}
+
+.subscription_cards:has(.card_plan:nth-child(2):hover) .card_plan:nth-child(1) {
+    transform: rotateY(45deg);
+}
+
+.card_title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1.25rem;
+    margin-bottom: 16px;
+}
+
+.card_price {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--secondary-color);
+}
+
+.text_small {
+    font-size: 1rem;
+    font-weight: 300;
+    color: var(--text-color);
+}
+
+.card_plan li {
+    text-align: left;
+    font-size: 1.25rem;
+    margin-bottom: 14px;
+    padding-left: 14px;
+    list-style: none;
+}
+
+.card_plan li::marker {
+    content: "+";
+    font-size: 2rem;
+    margin-right: 8px;
+}
+
+.contents {
+    margin: 100px auto;
+    max-width: 1200px;
+    padding: 24px;
+    text-align: center;
+}
+
+.contents_cards {
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+}
+
+.card_img {
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center center;
+    border-radius: 16px;
+    border: 2px solid transparent;
+    transition: transform 0.8s, background 0.8s, border 1s;
+}
+
+.card_img img {
+    width: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: opacity 2s;
+}
+
+.card_img:hover {
+    transform: scale(1.05);
+    border: 2px solid var(--tertiary-color);
+}
+
+.card_img:hover img {
+    opacity: 0;
+}
+
+.card_img:nth-child(1):hover {
+    background-image: url(/Assets/Images/hbo-hover_0.webp);
+}
+
+.card_img:nth-child(2):hover {
+    background-image: url(/Assets/Images/MAX-Hover.webp);
+}
+
+.card_img:nth-child(3):hover {
+    background-image: url(/Assets/Images/DC-Hover.webp);
+}
+
+.card_img:nth-child(4):hover {
+    background-image: url(/Assets/Images/WB-Hover.webp);
+}
+
+.card_img:nth-child(5):hover {
+    background-image: url(/Assets/Images/CN-Hover.png);
+}
+
+.card_img:nth-child(6):hover {
+    background-image: url(/Assets/Images/UCL-Hover.webp);
+}
+
+@media screen and (max-width: 1200px) {
+    .plans {
+        gap:40px;
+    }
+
+    .contents {
+        gap:32px;
+    } 
+}
+
+@media screen and (max-width: 1140px) {
+    .plans {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .card_plan {
+        max-width: 600px;
+    } 
+
+    .card_title {
+        flex-direction: column;
+        justify-content: center;
+    }    
+}
+
+@media screen and (max-width: 800px) {
+    .contents_cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .subscription_cards {
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .contents_cards {
+        grid-template-columns: repeat(6, 100%);
+        grid-auto-flow: column;
+        overflow: auto hidden;
+    }
+}
